@@ -10,3 +10,4 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+USE_VECTOR_STORE = os.getenv("USE_VECTOR_STORE", "true").lower() == "true"

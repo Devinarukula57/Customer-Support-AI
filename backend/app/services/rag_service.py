@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 from threading import Lock
 
-from app.config import EMBEDDING_MODEL, KNOWLEDGE_BASE_DIR, RAG_TOP_K
+from app.config import EMBEDDING_MODEL, KNOWLEDGE_BASE_DIR, RAG_TOP_K, USE_VECTOR_STORE
 
 
 class RAGService:
@@ -20,6 +20,9 @@ class RAGService:
             if self._initialized:
                 return
             self._documents = self._load_documents()
+            if not USE_VECTOR_STORE:
+                self._initialized = True
+                return
             try:
                 from langchain_community.document_loaders import DirectoryLoader, TextLoader
                 from langchain_community.embeddings import HuggingFaceEmbeddings
