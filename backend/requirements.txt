@@ -1,0 +1,12 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+sqlalchemy==2.0.43
+langchain==0.3.27
+langchain-community==0.3.29
+langchain-text-splitters==0.3.9
+faiss-cpu==1.12.0
+sentence-transformers==5.1.0
+openai==1.107.0
+pytest==8.4.2
+httpx==0.28.1
